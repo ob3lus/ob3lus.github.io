@@ -60,6 +60,31 @@ body {
 }
 
 
+.column img {
+  cursor: zoom-in;
+}
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+#lightbox.open {
+  display: flex;
+}
+
+#lightbox img {
+  image-rendering: pixelated;
+  border: 3px inset grey;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
 </style>
 <body>
 
@@ -141,6 +166,7 @@ body {
     <img src="images/gallery/iib96gr.gif" style="max-width: 100%; height: auto;">
     <img src="images/gallery/logosheb.gif" style="max-width: 100%; height: auto;">
     <img src="images/gallery/SCULP.gif" style="max-width: 100%; height: auto;">
+    <img src="images/gallery/unitas.gif" style="max-width: 100%; height: auto;">
   </div>
   
   <div class="column">
@@ -161,6 +187,8 @@ body {
         <img src="images/gallery/teilnkbg.gif" style="max-width: 100%; height: auto;">
         <img src="images/gallery/slogo1.gif" style="max-width: 100%; height: auto;">
         <img src="images/gallery/ritestartup.gif" style="max-width: 100%; height: auto;">
+        <img src="images/gallery/bcd.gif" style="max-width: 100%; height: auto;">
+        <img src="images/gallery/netscape_enhanced.gif" style="max-width: 100%; height: auto;">
         
 
     
@@ -170,7 +198,41 @@ body {
 </div>
 </div>
 
+<!-- Lightbox -->
+<div id="lightbox">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+document.querySelectorAll('.column img').forEach(function(img) {
+  img.addEventListener('click', function() {
+    lightboxImg.src = img.src;
+    const scale = Math.min(4,
+      (window.innerWidth * 0.9) / img.naturalWidth,
+      (window.innerHeight * 0.9) / img.naturalHeight);
+    lightboxImg.style.width = Math.round(img.naturalWidth * scale) + 'px';
+    lightboxImg.style.height = Math.round(img.naturalHeight * scale) + 'px';
+    lightbox.classList.add('open');
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightboxImg.src = '';
+}
+
+lightbox.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+
+
 </body>
 </html>
 
 
+ 
