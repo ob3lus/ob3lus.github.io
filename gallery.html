@@ -79,10 +79,17 @@ body {
   display: flex;
 }
 
-#lightbox img {
-  image-rendering: pixelated;
+#lightbox-frame {
+  background: #000;
   border: 3px inset grey;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+#lightbox-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
 }
 
 </style>
@@ -230,12 +237,42 @@ body {
 
 
 <div id="lightbox">
-  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-frame">
+    <img id="lightbox-img" src="" alt="">
+  </div>
 </div>
 
 <script>
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
+
+const lightboxFrame = document.getElementById('lightbox-frame');
+let revealAnim = null;
+
+
+function dialupReveal() {
+  if (revealAnim) revealAnim.cancel();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const steps = [];
+  let shown = 0;
+  let time = 0;
+  while (shown < 100) {
+    steps.push({ time: time, shown: shown });
+    
+    time += Math.random() < 0.15 ? 150 + Math.random() * 350 : 20 + Math.random() * 90;
+    shown = Math.min(100, shown + 1 + Math.random() * (Math.random() < 0.2 ? 20 : 6));
+  }
+  steps.push({ time: time, shown: 100 });
+
+  revealAnim = lightboxImg.animate(steps.map(function(s) {
+    return {
+      offset: s.time / time,
+      clipPath: 'inset(0 0 ' + (100 - s.shown) + '% 0)',
+      easing: 'step-end'
+    };
+  }), { duration: time });
+}
 
 document.querySelectorAll('.column img').forEach(function(img) {
   img.addEventListener('click', function() {
@@ -243,14 +280,16 @@ document.querySelectorAll('.column img').forEach(function(img) {
     const scale = Math.min(4,
       (window.innerWidth * 0.9) / img.naturalWidth,
       (window.innerHeight * 0.9) / img.naturalHeight);
-    lightboxImg.style.width = Math.round(img.naturalWidth * scale) + 'px';
-    lightboxImg.style.height = Math.round(img.naturalHeight * scale) + 'px';
+    lightboxFrame.style.width = Math.round(img.naturalWidth * scale) + 'px';
+    lightboxFrame.style.height = Math.round(img.naturalHeight * scale) + 'px';
     lightbox.classList.add('open');
+    dialupReveal();
   });
 });
 
 function closeLightbox() {
   lightbox.classList.remove('open');
+  if (revealAnim) revealAnim.cancel();
   lightboxImg.src = '';
 }
 
