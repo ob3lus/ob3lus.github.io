@@ -14,13 +14,15 @@
         position: fixed;
         bottom: 1vh;
         left: 1vh;
+        width: 120px;
+        image-rendering: pixelated;
         
         
     }
 body{
     
     background-image: url(images/paper1.gif);
-    margin-top: 10vh;
+    margin-top: 5vh;
     margin-bottom: 10vh;
     font-family: "Roboto", "Helvetica Neue", "Helvetica", Arial, sans-serif;
     font-weight: 400;
@@ -115,6 +117,18 @@ body{
   height: 100%;
   image-rendering: pixelated;
 }
+
+.border {
+  display: block;
+  width: min(800px, 80vw);
+  height: auto;
+  margin: 5dvh auto 5dvh auto;
+  image-rendering: pixelated;
+}
+
+.border.bottom {
+  margin: 5dvh auto 0 auto;
+}
 </style>
 </head>
 <body>
@@ -122,13 +136,15 @@ body{
 
   
 
+<img src="images/mergline.gif" alt="" class="border">
+
  
 
 
 
 
 <div class="gallery">
-
+    
     <img src="mavica/A_Trip_to_the_Mall/MVC-032S.JPG" alt="">
     <img src="mavica/A_Trip_to_the_Mall/MVC-024S.JPG" alt="">
     <img src="mavica/A_Trip_to_the_Mall/MVC-035S.JPG" alt="">
@@ -150,8 +166,8 @@ body{
 
     
   
- 
 </div>
+<img src="images/mergline.gif" alt="" class="border">
 <div id="lightbox">
   <div id="lightbox-frame">
     <img id="lightbox-img" src="" alt="">
@@ -164,7 +180,7 @@ body{
  
 
   <div>
-    <a href="mavica.html"><img src="images/back (2).gif" id="back"></a>
+    <a href="mavica.html"><img src="images/prevpage.gif" id="back"></a>
 </div>
 
 </body>
