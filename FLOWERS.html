@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FLOWERS !!!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ 
+* {
+  box-sizing: border-box;
+}
+
+#back{
+        position: fixed;
+        bottom: 1vh;
+        left: 1vh;
+        width: 120px;
+        image-rendering: pixelated;
+        
+        
+    }
+body{
+    
+    background-image: url(images/Clouds.gif);
+    margin-top: 5vh;
+    margin-bottom: 10vh;
+    font-family: "Roboto", "Helvetica Neue", "Helvetica", Arial, sans-serif;
+    font-weight: 400;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 5dvh;
+}
+
+.gallery img {
+  max-width: 80vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-style: inset;
+  border-color: rgb(0, 0, 0);
+}
+
+@media (min-width: 769px) {
+  .gallery img {
+    width: min(800px, 90vw, calc(85vh * 4 / 3));
+    max-width: none;
+    max-height: none;
+  }
+}
+
+.intro{
+  margin: auto;
+  width: 90dvw;
+  max-width: 1180px;
+  
+  text-align: center;
+  border-style: outset;
+  border-color: rgb(70, 2, 2);
+  margin-bottom: 5dvh;
+}
+.intro p{
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.25rem);
+  color: brown;
+  font-family: 'Courier New', monospace;
+  
+}
+
+.intro2{
+  margin: auto;
+  width: 90dvw;
+  max-width: 1180px;
+  
+  text-align: center;
+  border-style: outset;
+  border-color: rgb(70, 2, 2);
+  margin-top: 5dvh;
+}
+.intro2 p{
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.25rem);
+  color: brown;
+  font-family: 'Courier New', monospace;
+  
+}
+.gallery img {
+  cursor: zoom-in;
+}
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+#lightbox.open {
+  display: flex;
+}
+
+#lightbox-frame {
+  background: #000000;
+  border: 3px inset grey;
+  
+}
+
+#lightbox-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.border {
+  display: block;
+  width: min(800px, 80vw);
+  height: auto;
+  margin: 5dvh auto 5dvh auto;
+  image-rendering: pixelated;
+}
+
+
+</style>
+</head>
+<body>
+    
+
+  
+
+<img src="images/ranbwdiv.gif" alt="" class="border">
+
+ 
+
+
+
+
+<div class="gallery">
+    
+     <img src="mavica/FLOWERS/00a9806f-3361-4502-bf4a-4eec66f4f583.jpg" alt="">
+    <img src="mavica/FLOWERS/02bd99a5-8101-462e-b84e-d15b81cb3713.jpg" alt="">
+    <img src="mavica/FLOWERS/8bf57688-08dd-46e3-b65f-25371aa2cecc.jpg" alt="">
+    <img src="mavica/FLOWERS/13b8590b-ac8b-4071-9f5c-4973aaf20995.jpg" alt="">
+    <img src="mavica/FLOWERS/75af308b-d31b-4d1a-99fd-19f5a38a0286.jpg" alt="">
+    <img src="mavica/FLOWERS/94432c8a-dc72-47ba-a062-5eea8322c7ca.jpg" alt="">
+    <img src="mavica/FLOWERS/db05c2b0-110a-4aaa-aa1a-5f9433e3ef3d.jpg" alt="">
+    <img src="mavica/FLOWERS/ebb16427-d2b7-4c2a-9ce8-01ab18bc3a18.jpg" alt="">
+    <img src="mavica/FLOWERS/fe4abe74-01e8-4b0d-bee0-6091f1c64e77.jpg" alt="">
+    <img src="mavica/FLOWERS/MVC-010S.JPG" alt="">
+    <img src="mavica/FLOWERS/MVC-011S.JPG" alt="">
+    <img src="mavica/FLOWERS/MVC-016S.JPG" alt="">
+    <img src="mavica/FLOWERS/MVC-018S.JPG" alt="">
+    <img src="mavica/FLOWERS/MVC-105S.JPG" alt="">
+    <img src="mavica/FLOWERS/MVC-107S.JPG" alt="">
+    <img src="mavica/FLOWERS/MVC-108S.JPG" alt="">
+    <img src="mavica/FLOWERS/MVC-113S.JPG" alt="">
+    
+   
+
+    
+  
+</div>
+<img src="images/ranbwdiv.gif" alt="" class="border">
+
+<div id="lightbox">
+  <div id="lightbox-frame">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</div>
+
+
+
+
+ 
+
+  <div>
+    <a href="mavica.html"><img src="images/prevpage.gif" id="back"></a>
+</div>
+
+</body>
+<script>
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+const lightboxFrame = document.getElementById('lightbox-frame');
+
+document.querySelectorAll('.gallery img').forEach(function(img) {
+  img.addEventListener('click', function() {
+    lightboxImg.src = img.src;
+    const scale = Math.min(4,
+      (window.innerWidth * 0.9) / img.naturalWidth,
+      (window.innerHeight * 0.9) / img.naturalHeight);
+    lightboxFrame.style.width = Math.round(img.naturalWidth * scale) + 'px';
+    lightboxFrame.style.height = Math.round(img.naturalHeight * scale) + 'px';
+    lightbox.classList.add('open');
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightboxImg.src = '';
+}
+
+lightbox.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</html>
