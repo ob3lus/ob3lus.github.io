@@ -84,6 +84,37 @@ body{
   font-family: 'Courier New', monospace;
   
 }
+.gallery img {
+  cursor: zoom-in;
+}
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+#lightbox.open {
+  display: flex;
+}
+
+#lightbox-frame {
+  background: #000000;
+  border: 3px inset grey;
+  
+}
+
+#lightbox-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
 </style>
 </head>
 <body>
@@ -121,6 +152,14 @@ body{
   
  
 </div>
+<div id="lightbox">
+  <div id="lightbox-frame">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</div>
+
+
+
 
  
 
@@ -129,4 +168,32 @@ body{
 </div>
 
 </body>
+<script>
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+const lightboxFrame = document.getElementById('lightbox-frame');
+
+document.querySelectorAll('.gallery img').forEach(function(img) {
+  img.addEventListener('click', function() {
+    lightboxImg.src = img.src;
+    const scale = Math.min(4,
+      (window.innerWidth * 0.9) / img.naturalWidth,
+      (window.innerHeight * 0.9) / img.naturalHeight);
+    lightboxFrame.style.width = Math.round(img.naturalWidth * scale) + 'px';
+    lightboxFrame.style.height = Math.round(img.naturalHeight * scale) + 'px';
+    lightbox.classList.add('open');
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightboxImg.src = '';
+}
+
+lightbox.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
 </html>
