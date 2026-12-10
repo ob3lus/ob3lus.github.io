@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Around the Lake</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ 
+* {
+  box-sizing: border-box;
+}
+
+#back{
+        position: fixed;
+        bottom: 1vh;
+        left: 1vh;
+        width: 120px;
+        image-rendering: pixelated;
+        
+        
+    }
+body{
+    
+    background-image: url(images/Clouds.gif);
+    margin-top: 5vh;
+    margin-bottom: 10vh;
+    font-family: "Roboto", "Helvetica Neue", "Helvetica", Arial, sans-serif;
+    font-weight: 400;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 5dvh;
+}
+
+.gallery img {
+  max-width: 80vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-style: inset;
+  border-color: rgb(0, 0, 0);
+}
+
+@media (min-width: 769px) {
+  .gallery img {
+    width: min(800px, 90vw, calc(85vh * 4 / 3));
+    max-width: none;
+    max-height: none;
+  }
+}
+
+.intro{
+  margin: auto;
+  width: 90dvw;
+  max-width: 1180px;
+  
+  text-align: center;
+  border-style: outset;
+  border-color: rgb(70, 2, 2);
+  margin-bottom: 5dvh;
+}
+.intro p{
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.25rem);
+  color: brown;
+  font-family: 'Courier New', monospace;
+  
+}
+
+.intro2{
+  margin: auto;
+  width: 90dvw;
+  max-width: 1180px;
+  
+  text-align: center;
+  border-style: outset;
+  border-color: rgb(70, 2, 2);
+  margin-top: 5dvh;
+}
+.intro2 p{
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.25rem);
+  color: brown;
+  font-family: 'Courier New', monospace;
+  
+}
+.gallery img {
+  cursor: zoom-in;
+}
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+#lightbox.open {
+  display: flex;
+}
+
+#lightbox-frame {
+  background: #000000;
+  border: 3px inset grey;
+  
+}
+
+#lightbox-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.border {
+  display: block;
+  width: min(800px, 80vw);
+  height: auto;
+  margin: 5dvh auto 5dvh auto;
+  image-rendering: pixelated;
+}
+
+
+</style>
+</head>
+<body>
+    
+
+  
+
+<img src="images/teal_rainbow.gif" alt="" class="border">
+
+ 
+
+
+
+
+<div class="gallery">
+    
+       <img src="mavica/around_the_lake/2fd9c8f2-d067-421e-9789-b103a0c26163.jpg" alt="">
+    <img src="mavica/around_the_lake/3b58974f-25ac-4b08-bc09-4b1872f575f7.jpg" alt="">
+    <img src="mavica/around_the_lake/5d34959d-1877-4971-be57-ce6ef2874cc6.jpg" alt="">
+    <img src="mavica/around_the_lake/06d93bee-36cd-4f28-b4bc-b0fab864bedb.jpg" alt="">
+    <img src="mavica/around_the_lake/030abdd8-19fa-4000-b554-5311cfc98f15.jpg" alt="">
+    <img src="mavica/around_the_lake/37c78228-06ab-4d86-b80b-2b3227e49dd2.jpg" alt="">
+    <img src="mavica/around_the_lake/3861b28e-3d24-427e-a0e5-f3f6ac03f959.jpg" alt="">
+    <img src="mavica/around_the_lake/83512cb3-5aa9-44ff-8b5d-b2b9c44137e5.jpg" alt="">
+    <img src="mavica/around_the_lake/ac556988-c1d1-42d2-ae63-b40e5b1144a0.jpg" alt="">
+    <img src="mavica/around_the_lake/b8c8b6d3-27e3-43e6-8690-1d5822c2cc9e.jpg" alt="">
+    <img src="mavica/around_the_lake/b9fd034f-4094-4531-aaa8-8b10c9e7d342.jpg" alt="">
+    <img src="mavica/around_the_lake/c7251382-62b8-4ecd-b096-548286f8e3f7.jpg" alt="">
+    <img src="mavica/around_the_lake/cba5d3b0-7570-4a99-b1c1-a7983d04867e.jpg" alt="">
+    <img src="mavica/around_the_lake/cc0a114c-814b-4f63-8bc1-bf83acf4f01a.jpg" alt="">
+    <img src="mavica/around_the_lake/e7a74762-3243-4d99-9d09-1da6da67c68f.jpg" alt="">
+    
+   
+
+    
+  
+</div>
+<img src="images/teal_rainbow.gif" alt="" class="border">
+
+<div id="lightbox">
+  <div id="lightbox-frame">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</div>
+
+
+
+
+ 
+
+  <div>
+    <a href="mavica.html"><img src="images/prevpage.gif" id="back"></a>
+</div>
+
+</body>
+<script>
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+const lightboxFrame = document.getElementById('lightbox-frame');
+
+document.querySelectorAll('.gallery img').forEach(function(img) {
+  img.addEventListener('click', function() {
+    lightboxImg.src = img.src;
+    const scale = Math.min(4,
+      (window.innerWidth * 0.9) / img.naturalWidth,
+      (window.innerHeight * 0.9) / img.naturalHeight);
+    lightboxFrame.style.width = Math.round(img.naturalWidth * scale) + 'px';
+    lightboxFrame.style.height = Math.round(img.naturalHeight * scale) + 'px';
+    lightbox.classList.add('open');
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightboxImg.src = '';
+}
+
+lightbox.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</html>
