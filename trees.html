@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TREES !!!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ 
+* {
+  box-sizing: border-box;
+}
+
+#back{
+        position: fixed;
+        bottom: 1vh;
+        left: 1vh;
+        width: 120px;
+        image-rendering: pixelated;
+        
+        
+    }
+body{
+    
+    background-image: url(images/whtmarb.jpg);
+    margin-top: 5vh;
+    margin-bottom: 10vh;
+    font-family: "Roboto", "Helvetica Neue", "Helvetica", Arial, sans-serif;
+    font-weight: 400;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 5dvh;
+}
+
+.gallery img {
+  max-width: 80vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-style: inset;
+  border-color: rgb(0, 0, 0);
+}
+
+@media (min-width: 769px) {
+  .gallery img {
+    width: min(800px, 90vw, calc(85vh * 4 / 3));
+    max-width: none;
+    max-height: none;
+  }
+}
+
+.intro{
+  margin: auto;
+  width: 90dvw;
+  max-width: 1180px;
+  
+  text-align: center;
+  border-style: outset;
+  border-color: rgb(70, 2, 2);
+  margin-bottom: 5dvh;
+}
+.intro p{
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.25rem);
+  color: brown;
+  font-family: 'Courier New', monospace;
+  
+}
+
+.intro2{
+  margin: auto;
+  width: 90dvw;
+  max-width: 1180px;
+  
+  text-align: center;
+  border-style: outset;
+  border-color: rgb(70, 2, 2);
+  margin-top: 5dvh;
+}
+.intro2 p{
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.25rem);
+  color: brown;
+  font-family: 'Courier New', monospace;
+  
+}
+.gallery img {
+  cursor: zoom-in;
+}
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+#lightbox.open {
+  display: flex;
+}
+
+#lightbox-frame {
+  background: #000000;
+  border: 3px inset grey;
+  
+}
+
+#lightbox-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.border {
+  display: block;
+  width: min(800px, 80vw);
+  height: auto;
+  margin: 5dvh auto 5dvh auto;
+  image-rendering: pixelated;
+}
+
+
+</style>
+</head>
+<body>
+    
+
+  
+
+<img src="images/purplebar.gif" alt="" class="border">
+
+ 
+
+
+
+
+<div class="gallery">
+ <img src="mavica/TREES/1d496787-42b9-4f3d-ac66-f90fe10d30dd.jpg" alt="">
+    <img src="mavica/TREES/02fd5d42-761a-4e02-9238-4dc09f75b716.jpg" alt="">
+    <img src="mavica/TREES/04ceed4b-62dd-4cd3-ab9b-ad86806840f3.jpg" alt="">
+    <img src="mavica/TREES/896f2b19-94c0-4545-95ec-b074cc3a28a4.jpg" alt="">
+    <img src="mavica/TREES/3626a6e8-2f0e-4537-a908-010eb2aa7634.jpg" alt="">
+    <img src="mavica/TREES/a35a7b31-b3fd-4f5a-9212-dc8c3b371bfe.jpg" alt="">
+    <img src="mavica/TREES/b07f3597-834c-4cbc-a323-e3024635a824.jpg" alt="">
+    <img src="mavica/TREES/c9022772-5577-44b0-a9cb-16c40b59ab92.jpg" alt="">
+    <img src="mavica/TREES/d1d3b7a3-f1db-43de-b544-d7d5e7e8fd68.jpg" alt="">
+    <img src="mavica/TREES/ee9a0e94-ab90-4269-b381-5adb73fb890f.jpg" alt="">
+    <img src="mavica/TREES/f6b004b0-6ded-4663-bc70-f66257449bdd.jpg" alt="">
+    <img src="mavica/TREES/fab43eee-ac6e-44a6-b783-048bbd066453.jpg" alt="">
+    <img src="mavica/TREES/MVC-005F.JPG" alt="">
+    <img src="mavica/TREES/MVC-006F.JPG" alt="">
+    <img src="mavica/TREES/MVC-008F.JPG" alt="">
+    
+   
+
+    
+  
+</div>
+<img src="images/purplebar.gif" alt="" class="border">
+
+<div id="lightbox">
+  <div id="lightbox-frame">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</div>
+
+
+
+
+ 
+
+  <div>
+    <a href="mavica.html"><img src="images/prevpage.gif" id="back"></a>
+</div>
+
+</body>
+<script>
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+const lightboxFrame = document.getElementById('lightbox-frame');
+
+document.querySelectorAll('.gallery img').forEach(function(img) {
+  img.addEventListener('click', function() {
+    lightboxImg.src = img.src;
+    const scale = Math.min(4,
+      (window.innerWidth * 0.9) / img.naturalWidth,
+      (window.innerHeight * 0.9) / img.naturalHeight);
+    lightboxFrame.style.width = Math.round(img.naturalWidth * scale) + 'px';
+    lightboxFrame.style.height = Math.round(img.naturalHeight * scale) + 'px';
+    lightbox.classList.add('open');
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightboxImg.src = '';
+}
+
+lightbox.addEventListener('click', closeLightbox);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</html>
